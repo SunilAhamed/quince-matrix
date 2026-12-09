@@ -9,7 +9,8 @@
     { href: "shop.html", label: "Shop", sub: "Racks, stock and products", icon: "M4 10h16M4 16h16M6 10V6h12v4M6 16v4h12v-4" },
     { href: "./", file: "index.html", label: "Dashboard", sub: "Shop stock, PO ledger, analytics, activity", icon: "M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 7h6V4h-6z" },
     { href: "production.html", label: "Production Update", sub: "Enter cutting and packing", icon: "M6 6a3 3 0 1 0 0 .01M6 18a3 3 0 1 0 0 .01M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12" },
-    { href: "fabric.html", label: "Fabric Reco", sub: "Inward, used and balance fabric", icon: "M4 6c0-1.1 3.6-2 8-2s8 .9 8 2-3.6 2-8 2-8-.9-8-2zM4 6v12c0 1.1 3.6 2 8 2s8-.9 8-2V6M4 12c0 1.1 3.6 2 8 2s8-.9 8-2" }
+    { href: "fabric.html", label: "Fabric Reco", sub: "Inward, used and balance fabric", icon: "M4 6c0-1.1 3.6-2 8-2s8 .9 8 2-3.6 2-8 2-8-.9-8-2zM4 6v12c0 1.1 3.6 2 8 2s8-.9 8-2V6M4 12c0 1.1 3.6 2 8 2s8-.9 8-2" },
+    { href: "labels.html", label: "Today's Labels", sub: "View, download or print (password)", quick: false, icon: "M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h3" }
   ];
   function isHere(l) { var f = (l.file || l.href).toLowerCase(); return f === here; }
   var cur = LINKS.filter(isHere)[0] || LINKS[1];
@@ -43,7 +44,7 @@
   var bar = document.createElement("div"); bar.className = "qmn-bar";
   bar.innerHTML = '<button class="qmn-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="qmn-panel"><span></span></button>' +
     '<div class="qmn-t"><b>Quince Matrix</b><small>' + cur.label + '</small></div>' +
-    '<nav class="qmn-quick" aria-label="Sections">' + LINKS.map(function (l) { return '<a href="' + l.href + '"' + (isHere(l) ? ' aria-current="page"' : '') + '>' + l.label + '</a>'; }).join("") + '</nav>';
+    '<nav class="qmn-quick" aria-label="Sections">' + LINKS.filter(function (l) { return l.quick !== false; }).map(function (l) { return '<a href="' + l.href + '"' + (isHere(l) ? ' aria-current="page"' : '') + '>' + l.label + '</a>'; }).join("") + '</nav>';
   var scrim = document.createElement("div"); scrim.className = "qmn-scrim";
   var panel = document.createElement("aside"); panel.className = "qmn-panel"; panel.id = "qmn-panel"; panel.setAttribute("aria-label", "Menu");
   panel.innerHTML = '<div class="qmn-head"><i>Q</i><div><b>Quince Matrix</b><small>JDA Texworld · JTPL004</small></div><button class="qmn-x" type="button" aria-label="Close menu">×</button></div>' +

@@ -37,6 +37,7 @@ button{font:inherit;color:inherit}
 .kpi em{display:block;font-style:normal;font-size:12.5px;color:var(--ink2)}
 .kpi.warn b{color:var(--red)}
 .dash{display:inline-flex;align-items:center;gap:8px;margin-top:14px;text-decoration:none;font-weight:600;font-size:14px;padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--paper)}
+.dashrow{display:flex;gap:10px;flex-wrap:wrap}.dash.lblbtn{background:transparent;color:var(--ink);border:1px solid var(--ink)}.dash.lblbtn:hover{background:#f0e8dc}
 .stack{position:relative;height:300px}
 .stack img{position:absolute;left:50%;width:min(300px,92%);transform:translateX(-50%);filter:drop-shadow(0 10px 8px rgba(60,35,10,.28))}
 @media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -173,7 +174,7 @@ footer{color:var(--muted);font-size:13px;padding:8px 0 40px}
         <h1>Today's shop</h1>
         <p class="sub" id="sub">Loading stock…</p>
         <div class="kpis" id="kpis"></div>
-        <a class="dash" href="./">Open the full dashboard →</a>
+        <div class="dashrow"><a class="dash" href="./">Open the full dashboard →</a><a class="dash lblbtn" href="labels.html">Today's labels →</a></div>
       </div>
       <div class="stack" id="stack" aria-hidden="true"></div>
     </section>
@@ -204,8 +205,8 @@ footer{color:var(--muted);font-size:13px;padding:8px 0 40px}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="qm-fire.js?v=202612091208"></script>
-<script src="qm-nav.js?v=202612091208"></script>
+<script src="qm-fire.js?v=202612092155"></script>
+<script src="qm-nav.js?v=202612092155"></script>
 <script>
 {
 const SHADE={'Dove':'#bdb3a7','White':'#f3f2ef','Espresso':'#3a2826','Mist':'#a8adb1','Undyed':'#ece2c9','Mineral':'#4f5e70','Dried Sage':'#a19f8a'};

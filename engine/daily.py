@@ -64,7 +64,8 @@ oversold = [k for k in insp if insp[k] - sold[k] < 0] + [k for k in sold if k no
 # ---------- private dashboard + public site ----------
 subprocess.run([sys.executable, '-I', B + 'assemble.py', B + 'state.json', B + 'quince-matrix.html'], check=True, stdout=subprocess.DEVNULL)
 h = lambda o: hashlib.sha256(('qm-' + str(o).strip()).encode()).hexdigest()[:10]
-pub = dict(st); pub['sales'] = [[d, h(o), s, q, '', c] for d, o, s, q, a, c in st['sales']]
+pub = dict(st); pub.pop('labels', None)  # label password stays in the private dashboard only
+pub['sales'] = [[d, h(o), s, q, '', c] for d, o, s, q, a, c in st['sales']]
 json.dump(pub, open(B + 'out/public_state.json', 'w'), separators=(',', ':'))
 subprocess.run([sys.executable, '-I', B + 'assemble.py', B + 'out/public_state.json', B + 'site/index.html'], check=True, stdout=subprocess.DEVNULL)
 s = open(B + 'site/index.html').read()
@@ -76,12 +77,12 @@ tags = ''.join('<script src="%s%s-compat.js"></script>' % (FB, m) for m in ('app
 s = s.rstrip() + '\n' + tags + '\n'  # page has no </body>; the inline JS contains '</body>' text, so append at the end
 if not s.lstrip().lower().startswith('<!doctype'): s = '<!doctype html>\n<meta charset="utf-8">\n' + s
 open(B + 'site/index.html', 'w').write(s)
-for f in ('production.html', 'qm-fire.js', 'prod-tab.js', 'fabric.html', 'qm-fabric.js', 'shop.html', 'qm-nav.js'):
+for f in ('production.html', 'qm-fire.js', 'prod-tab.js', 'fabric.html', 'qm-fabric.js', 'shop.html', 'qm-nav.js', 'labels.html'):
     shutil.copy(B + 'web/' + f, B + 'site/' + f)
 shutil.copytree(B + 'web/img', B + 'site/img', dirs_exist_ok=True)
 # cache-busting: script URLs carry a build stamp so phones load the new code at once
 VER = datetime.datetime.now().strftime('%Y%m%d%H%M')
-for f in ('index.html', 'production.html', 'fabric.html', 'shop.html'):
+for f in ('index.html', 'production.html', 'fabric.html', 'shop.html', 'labels.html'):
     t = open(B + 'site/' + f).read()
     for js in ('qm-fire.js', 'qm-fabric.js', 'prod-tab.js', 'qm-nav.js'):
         t = t.replace('src="%s"' % js, 'src="%s?v=%s"' % (js, VER))
