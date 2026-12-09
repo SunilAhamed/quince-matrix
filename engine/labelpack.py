@@ -1,7 +1,8 @@
 """Encrypt today's label PDFs for the public site (site/labels/today.json).
 
 Usage: python3 -I labelpack.py <YYYY-MM-DD> "<tab e.g. 9th dec>" <canada.pdf> <usa.pdf> [checks.json]
-Password: env QM_LABEL_PW, else state.json -> labels.key (private dashboard only, never the public site).
+Password: env QM_LABEL_PW, else the file .labelpw (staged from Quince\\Labels\\label-password.txt on the computer).
+Never stored in state.json, the dashboards or the repo.
 The labels carry customer names, addresses and phones, so only ciphertext goes public:
 PBKDF2-SHA256 (310k) -> AES-256-GCM, one IV per file. Old labels are overwritten; past days live
 in the Quince\\Labels folder on the computer.
@@ -23,7 +24,8 @@ def key_for(pw, salt):
 def main():
     day, tab, ca, us = sys.argv[1:5]
     checks = json.load(open(sys.argv[5])) if len(sys.argv) > 5 else []
-    pw = os.environ.get('QM_LABEL_PW') or json.load(open(B + 'state.json')).get('labels', {}).get('key')
+    pwf = os.environ.get('QM_LABEL_PW_FILE', B + '.labelpw')
+    pw = os.environ.get('QM_LABEL_PW') or (open(pwf, encoding='utf-8-sig').read().strip() if os.path.exists(pwf) else None)
     if not pw or len(pw) < 10:
         sys.exit('no label password (need 10+ characters)')
     salt = os.urandom(16)
