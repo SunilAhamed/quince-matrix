@@ -22,7 +22,7 @@ def ocr(p):
     im = Image.open(p)
     w, h = im.size
     top = im.crop((0, 0, w, int(h * 0.40)))
-    band = im.crop((0, int(h * 0.52), int(w * 0.75), int(h * 0.66)))
+    band = im.crop((0, int(h * 0.52), int(w * 0.75), int(h * 0.70)))
     return pytesseract.image_to_string(top, config='--psm 6') + '\n' + pytesseract.image_to_string(band, config='--psm 6')
 
 def digits(t): return re.sub(r'\D', '', t)
